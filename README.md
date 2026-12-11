@@ -30,7 +30,7 @@ cp .env.example .env
 
 On Windows PowerShell, use `.venv/Scripts/Activate.ps1` after changing into `backend`.
 
-Edit `.env` and set `OPENROUTER_API_KEY` and `OPENROUTER_MODEL`. The other settings have local defaults. `CORS_ALLOWED_ORIGIN` accepts a comma-separated list of origins; `*` can stand for a numeric port, such as `http://localhost:*`.
+Edit `.env` and set `OPENROUTER_API_KEY` and `OPENROUTER_MODEL`. `CORS_ALLOWED_ORIGIN=*` allows requests from all origins. To limit access, replace it with a comma-separated list of allowed origins; a `*` in a port position matches numeric ports, such as `http://localhost:*`.
 
 ## Initialize the database
 

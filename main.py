@@ -21,11 +21,14 @@ configured_origins = [
     for origin in CORS_ALLOWED_ORIGIN.split(",")
     if origin.strip()
 ]
-exact_origins = [origin for origin in configured_origins if "*" not in origin]
+allow_all_origins = "*" in configured_origins
+exact_origins = ["*"] if allow_all_origins else [
+    origin for origin in configured_origins if "*" not in origin
+]
 origin_patterns = [
     re.escape(origin).replace(r"\*", r"\d+")
     for origin in configured_origins
-    if "*" in origin
+    if "*" in origin and not allow_all_origins
 ]
 app.add_middleware(
     CORSMiddleware,
@@ -33,7 +36,7 @@ app.add_middleware(
     allow_origin_regex=(
         rf"^(?:{'|'.join(origin_patterns)})$" if origin_patterns else None
     ),
-    allow_credentials=True,
+    allow_credentials=not allow_all_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
